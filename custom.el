@@ -1,1 +1,1 @@
-/Users/yorick/.dotfiles/emacs-custom/custom.el
+/Users/yudong/.dotfiles/emacs-custom/custom.el
