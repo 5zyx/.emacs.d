@@ -443,9 +443,12 @@ whose file list has finished loading, which is still empty right after
 (defun update-rime ()
   "Update Rime settings to the latest version."
   (interactive)
-  (message "Updating Rime settings...")
-  (centaur--vc-pull-directory "~/.rime/")
-  (message "Updating Rime settings...done"))
+  (if (file-directory-p "~/.rime/")
+      (progn
+        (message "Updating Rime settings...")
+        (centaur--vc-pull-directory "~/.rime/")
+        (message "Updating Rime settings...done"))
+    (message "Skipping Rime settings: \"%s\" doesn't exist" (expand-file-name "~/.rime/"))))
 (defalias 'centaur-update-rime #'update-rime)
 
 (defun update-all ()
